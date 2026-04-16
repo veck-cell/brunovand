@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bruno Vanderlei Advogados Associados — Assessoria especializada em Direito Bancário, segunda via de parcelas, quitação de financiamentos e renegociação de dívidas em todo o Brasil.">
+<!-- [COMPLIANCE] robots meta permite indexação normal, sem cloaking -->
+<meta name="robots" content="index, follow">
+<title>Bruno Vanderlei Advogados Associados — Assessoria Bancária</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8972A;
+    --gold-light: #D4AF5A;
+    --gold-pale: #f0e6c8;
+    --dark: #0D0C0A;
+    --dark-2: #161410;
+    --dark-3: #1E1B16;
+    --mid: #2A2520;
+    --cream: #F5F0E8;
+    --text-body: #3A3530;
+    --text-muted: #7A7268;
+    --white: #FFFFFF;
+    --wa-green: #25D366;
+    --wa-dark: #1ebe5b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ─── PAGE ROUTER ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: var(--dark);
+    padding: 8px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(184,151,42,0.3);
+  }
+  /* [COMPLIANCE] Aviso de assessoria não-bancária no topbar */
+  .topbar-notice {
+    color: rgba(255,255,255,0.45);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .topbar-tagline {
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--dark-2);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(184,151,42,0.15);
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .logo-icon { width: 40px; height: 40px; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .logo-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  /* [ALTERAÇÃO] Removido botão de ligação — apenas WhatsApp no header */
+  .header-cta {
+    background: var(--wa-green);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-cta:hover { background: var(--wa-dark); }
+  .header-cta svg { width: 16px; height: 16px; }
+
+  /* ─── NAV LINKS ─── */
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+  }
+  .nav-link:hover { color: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--dark);
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(184,151,42,0.04) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(184,151,42,0.04) 79px, rgba(184,151,42,0.04) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(184,151,42,0.04) 79px, rgba(184,151,42,0.04) 80px);
+    pointer-events: none;
+  }
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero-title strong {
+    font-weight: 600;
+    color: var(--gold-light);
+    display: block;
+  }
+  .hero-divider { width: 60px; height: 2px; background: var(--gold); margin: 28px 0; }
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    max-width: 460px;
+    margin-bottom: 40px;
+  }
+  .hero-desc strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 380px;
+  }
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--wa-green);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 32px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: var(--wa-dark); transform: translateY(-1px); }
+  .btn-primary svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* [ALTERAÇÃO] Removido btn-secondary (botão de ligação) */
+
+  .hero-trust {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .hero-trust-item { display: flex; flex-direction: column; gap: 2px; }
+  .trust-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .trust-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .trust-sep { width: 1px; height: 40px; background: rgba(184,151,42,0.2); }
+
+  /* Hero right panel */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-right-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--dark-3) 0%, var(--mid) 100%);
+  }
+  .hero-right-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(184,151,42,0.12) 0%, transparent 60%);
+  }
+  .hero-card {
+    position: relative;
+    z-index: 2;
+    background: rgba(13,12,10,0.7);
+    border: 1px solid rgba(184,151,42,0.25);
+    padding: 48px 40px;
+    width: 360px;
+    backdrop-filter: blur(8px);
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .service-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin-bottom: 32px; }
+  .service-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(184,151,42,0.1);
+    cursor: pointer;
+    transition: padding-left 0.2s;
+  }
+  .service-item:hover { padding-left: 4px; }
+  .service-item:last-child { border-bottom: none; }
+  .service-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .service-name { font-size: 14px; color: rgba(255,255,255,0.8); font-weight: 400; flex: 1; }
+  .service-arrow { color: var(--gold); font-size: 12px; opacity: 0; transition: opacity 0.2s; }
+  .service-item:hover .service-arrow { opacity: 1; }
+  .card-cta {
+    display: block;
+    background: var(--wa-green);
+    color: var(--white);
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 16px;
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+  }
+  .card-cta:hover { background: var(--wa-dark); }
+
+  /* ─── STRIP ─── */
+  .strip {
+    background: var(--gold);
+    padding: 20px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .strip-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .strip-cta {
+    background: var(--dark);
+    color: var(--gold-light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .strip-cta:hover { background: var(--dark-3); }
+
+  /* ─── SOBRE ─── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+  }
+  .about-left {
+    background: var(--dark-3);
+    padding: 80px 60px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .about-right {
+    background: var(--cream);
+    padding: 80px 80px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  /* ─── ATUAÇÃO ─── */
+  .atuacao {
+    background: var(--cream);
+    padding: 80px;
+    border-top: 1px solid rgba(184,151,42,0.2);
+  }
+  .atuacao-header { text-align: center; margin-bottom: 56px; }
+  .atuacao-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(184,151,42,0.12);
+  }
+  .atuacao-card {
+    background: var(--white);
+    padding: 40px 36px;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .atuacao-card:hover { background: var(--dark); }
+  .atuacao-card:hover .ac-num { color: rgba(184,151,42,0.3); }
+  .atuacao-card:hover .ac-title { color: var(--white); }
+  .atuacao-card:hover .ac-desc { color: rgba(255,255,255,0.55); }
+  .atuacao-card:hover .ac-line { background: var(--gold); }
+  .ac-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: rgba(184,151,42,0.2);
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.25s;
+  }
+  .ac-line { width: 32px; height: 2px; background: rgba(184,151,42,0.3); margin-bottom: 16px; transition: background 0.25s; }
+  .ac-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--dark); margin-bottom: 12px; transition: color 0.25s; }
+  .ac-desc { font-size: 14px; font-weight: 300; color: var(--text-muted); line-height: 1.7; transition: color 0.25s; }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    background: var(--dark);
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 60px;
+    border-top: 1px solid rgba(184,151,42,0.15);
+  }
+  .cta-left .section-label { margin-bottom: 16px; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .cta-title strong { color: var(--gold-light); font-weight: 600; }
+  .cta-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.75;
+    max-width: 540px;
+  }
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 280px;
+  }
+  .cta-right .btn-primary { width: 100%; }
+
+  /* ─── COMPLIANCE NOTICE BAR ─── */
+  /* [COMPLIANCE] Aviso obrigatório para Google Ads — Financial Services Policy */
+  .compliance-bar {
+    background: var(--dark-3);
+    border-top: 1px solid rgba(184,151,42,0.1);
+    padding: 16px 80px;
+    text-align: center;
+  }
+  .compliance-bar p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+  .compliance-bar strong { color: rgba(255,255,255,0.45); font-weight: 500; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark-2);
+    border-top: 1px solid rgba(184,151,42,0.15);
+    padding: 40px 80px;
+  }
+  .footer-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(184,151,42,0.1);
+  }
+  .footer-logo .logo-name { font-size: 16px; }
+  /* [COMPLIANCE] Aviso legal de assessoria no rodapé */
+  .footer-disclaimer {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.65;
+    margin-top: 10px;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .footer-links a, .footer-links button {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: color 0.2s;
+    text-align: right;
+  }
+  .footer-links a:hover, .footer-links button:hover { color: var(--gold-light); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-legal {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .footer-oab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  /* ─── FLOATING WHATSAPP ─── */
+  .float-wa {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    background: var(--wa-green);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-wa:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .float-wa svg { width: 28px; height: 28px; }
+  .float-wa-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(37,211,102,0.4);
+    animation: pulse 2.5s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* ─── MODAL PAGES ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 40px 20px;
+  }
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+  .modal-box {
+    background: var(--cream);
+    max-width: 780px;
+    width: 100%;
+    padding: 56px 60px;
+    position: relative;
+    margin: auto;
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-muted);
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--dark); }
+  .modal-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 28px;
+    line-height: 1.15;
+  }
+  .modal-body { font-size: 14px; line-height: 1.8; color: var(--text-body); font-weight: 300; }
+  .modal-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--dark);
+    margin: 28px 0 10px;
+  }
+  .modal-body p { margin-bottom: 14px; }
+  .modal-body ul { padding-left: 20px; margin-bottom: 14px; }
+  .modal-body ul li { margin-bottom: 6px; }
+  .modal-divider { width: 40px; height: 2px; background: var(--gold); margin: 20px 0 24px; }
+
+  /* Contact form */
+  .contact-form { margin-top: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 12px 14px;
+    border: 1px solid rgba(58,53,48,0.2);
+    background: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-full { grid-column: 1 / -1; }
+  /* [COMPLIANCE] Checkbox LGPD obrigatório em formulários */
+  .form-lgpd {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .form-lgpd input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); }
+  .form-lgpd a { color: var(--gold); text-decoration: underline; cursor: pointer; }
+  .btn-form {
+    background: var(--wa-green);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-form:hover { background: var(--wa-dark); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 32px; }
+    .hero-right { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .about-left { padding: 60px 32px; }
+    .about-right { padding: 60px 32px; }
+    .atuacao { padding: 60px 32px; }
+    .atuacao-grid { grid-template-columns: 1fr; }
+    .cta-section { grid-template-columns: 1fr; padding: 60px 32px; gap: 40px; }
+    .cta-right { align-items: stretch; min-width: auto; }
+    footer { padding: 32px; }
+    .footer-main { flex-direction: column; }
+    .footer-links { align-items: flex-start; }
+    .footer-links a, .footer-links button { text-align: left; }
+    .strip { padding: 20px 32px; }
+    header { padding: 0 20px; }
+    .topbar { padding: 8px 20px; flex-direction: column; gap: 4px; }
+    .modal-box { padding: 40px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .compliance-bar { padding: 16px 32px; }
+    .header-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== MAIN SITE ===================== -->
+<div id="main-site">
+
+  <!-- [COMPLIANCE] Topbar sem telefone, apenas aviso institucional -->
+  <div class="topbar">
+    <span class="topbar-notice">Assessoria Jurídica — Não somos instituição financeira</span>
+    <span class="topbar-tagline">Assessoria Bancária &amp; Empresarial</span>
+  </div>
+
+  <header>
+    <div class="logo-wrap" onclick="goHome()">
+      <svg class="logo-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" fill="none"/>
+        <text x="2" y="30" font-family="serif" font-size="32" font-weight="700" fill="#B8972A">B</text>
+        <line x1="22" y1="8" x2="36" y2="8" stroke="#B8972A" stroke-width="2"/>
+        <line x1="22" y1="16" x2="36" y2="16" stroke="#B8972A" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-name">Bruno Vanderlei</span>
+        <span class="logo-sub">Advogados Associados</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-link" onclick="openModal('sobre')">Sobre</button>
+      <button class="nav-link" onclick="openModal('contato')">Contato</button>
+    </nav>
+    <!-- [ALTERAÇÃO] CTA do header: apenas WhatsApp, número 11 96147-1770 -->
+    <a href="https://wa.me/5511961471770?text=Olá,%20gostaria%20de%20uma%20assessoria%20bancária" target="_blank" class="header-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar com Especialista
+    </a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Assessoria Bancária Especializada</div>
+      <!-- [COMPLIANCE] Copy revisado: sem promessas de resultado -->
+      <h1 class="hero-title">
+        Assessoria para resolver<br>
+        <strong>sua situação bancária.</strong>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">
+        Segunda via de parcelas, <strong>assessoria para quitação de financiamentos</strong>, renegociação de cartão de crédito e empréstimos. Atendimento consultivo direto com especialistas, sujeito à análise de cada caso.
+      </p>
+      <div class="hero-cta-group">
+        <!-- [ALTERAÇÃO] Único CTA: WhatsApp número 11 96147-1770 -->
+        <a href="https://wa.me/5511961471770?text=Olá,%20preciso%20de%20assessoria%20bancária" target="_blank" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <span class="trust-number">17+</span>
+          <span class="trust-label">Anos de atuação</span>
+        </div>
+        <div class="trust-sep"></div>
+        <div class="hero-trust-item">
+          <span class="trust-number">30+</span>
+          <span class="trust-label">Bancos atendidos</span>
+        </div>
+        <div class="trust-sep"></div>
+        <div class="hero-trust-item">
+          <span class="trust-number">Nacional</span>
+          <span class="trust-label">Todos os estados</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-right-bg"></div>
+      <div class="hero-right-accent"></div>
+      <div class="hero-card">
+        <div class="card-title">Qual é a sua situação?</div>
+        <div class="card-subtitle">Selecione para atendimento direto</div>
+        <ul class="service-list">
+          <li class="service-item" onclick="openWA('segunda via de parcelas')">
+            <div class="service-dot"></div>
+            <span class="service-name">Segunda via de parcelas</span>
+            <span class="service-arrow">&#8594;</span>
+          </li>
+          <li class="service-item" onclick="openWA('assessoria para quitação de financiamento')">
+            <div class="service-dot"></div>
+            <span class="service-name">Quitação de financiamento</span>
+            <span class="service-arrow">&#8594;</span>
+          </li>
+          <li class="service-item" onclick="openWA('renegociação de cartão de crédito')">
+            <div class="service-dot"></div>
+            <span class="service-name">Renegociação de cartão</span>
+            <span class="service-arrow">&#8594;</span>
+          </li>
+          <li class="service-item" onclick="openWA('renegociação de empréstimo')">
+            <div class="service-dot"></div>
+            <span class="service-name">Renegociação de empréstimo</span>
+            <span class="service-arrow">&#8594;</span>
+          </li>
+          <li class="service-item" onclick="openWA('assessoria bancária')">
+            <div class="service-dot"></div>
+            <span class="service-name">Outra situação bancária</span>
+            <span class="service-arrow">&#8594;</span>
+          </li>
+        </ul>
+        <button onclick="openWA('assessoria bancária')" class="card-cta">Iniciar atendimento consultivo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <!-- [COMPLIANCE] "Consulta inicial gratuita" em vez de promessas -->
+  <div class="strip">
+    <span class="strip-text">Atendimento consultivo em todos os estados do Brasil — Análise personalizada de cada caso</span>
+    <button onclick="openWA('assessoria bancária')" class="strip-cta">Falar com especialista</button>
+  </div>
+
+  <!-- SOBRE -->
+  <section class="about" id="sobre-section">
+    <div class="about-left">
+      <div class="section-label">O escritório</div>
+      <!-- [COMPLIANCE / GOOGLE TRUST SIGNAL] Texto institucional real, sem promessas -->
+      <h2 class="section-title">Fundado em 2007, com <em>foco exclusivo</em> no direito bancário</h2>
+      <p class="section-body">Bruno Vanderlei Advogados Associados é um escritório especializado em Direito Bancário, Securitário e Empresarial, liderado pelo advogado Bruno Henrique de Oliveira Vanderlei, inscrito na OAB.</p>
+      <p class="section-body">Atuamos junto a mais de 30 bancos e seguradoras, além de empresas em todos os estados do país, com postura ética, qualidade técnica e agilidade na condução dos casos.</p>
+    </div>
+    <div class="about-right">
+      <div class="section-label" style="color:var(--gold)">Por que nos escolher</div>
+      <h2 class="section-title" style="color:var(--dark)">Expertise jurídica aplicada à <em style="color:var(--gold)">sua realidade financeira</em></h2>
+      <!-- [COMPLIANCE] Removida linguagem de resultado garantido -->
+      <p class="section-body" style="color:var(--text-body)">Nossa atuação vai além da análise documental. Oferecemos assessoria integrada para situações bancárias, desde a revisão do contrato até o encaminhamento das tratativas com a instituição financeira, com orientação em cada etapa do processo.</p>
+      <p class="section-body" style="color:var(--text-body)">Com estrutura nacional e equipe jurídica dedicada, cada caso recebe análise personalizada, independentemente de onde o cliente esteja no Brasil. Os resultados dependem da análise individual de cada situação.</p>
+    </div>
+  </section>
+
+  <!-- ATUAÇÃO -->
+  <section class="atuacao">
+    <div class="atuacao-header">
+      <div class="section-label" style="justify-content:center">Áreas de atuação</div>
+      <h2 class="section-title" style="color:var(--dark);text-align:center;margin-bottom:0">Serviços de assessoria bancária e jurídica</h2>
+    </div>
+    <!-- [COMPLIANCE] Todos os cards com linguagem de assessoria, sem promessa de resultado -->
+    <div class="atuacao-grid">
+      <div class="atuacao-card">
+        <div class="ac-num">01</div>
+        <div class="ac-line"></div>
+        <div class="ac-title">Segunda Via de Parcelas</div>
+        <p class="ac-desc">Assessoria para obtenção de segunda via de boletos e comprovantes de pagamento de financiamentos e empréstimos junto às instituições bancárias, conforme análise de cada caso.</p>
+      </div>
+      <div class="atuacao-card">
+        <div class="ac-num">02</div>
+        <div class="ac-line"></div>
+        <div class="ac-title">Quitação de Financiamento</div>
+        <p class="ac-desc">Assessoria jurídica para quitação antecipada de veículos, imóveis e bens financiados — análise do saldo devedor, possibilidades de abatimento e orientação sobre documentação. Condições sujeitas à análise.</p>
+      </div>
+      <div class="atuacao-card">
+        <div class="ac-num">03</div>
+        <div class="ac-line"></div>
+        <div class="ac-title">Cartão de Crédito</div>
+        <p class="ac-desc">Assessoria em renegociação de dívidas de cartão, análise de cláusulas contratuais, revisão de encargos e orientação para regularização junto às operadoras e bancos emissores. Resultados sujeitos à avaliação individual.</p>
+      </div>
+      <div class="atuacao-card">
+        <div class="ac-num">04</div>
+        <div class="ac-line"></div>
+        <div class="ac-title">Empréstimos</div>
+        <p class="ac-desc">Assessoria em renegociação de empréstimos pessoais e consignados, revisão contratual e orientação jurídica sobre as possibilidades de redução do montante devido, conforme análise do contrato.</p>
+      </div>
+      <div class="atuacao-card">
+        <div class="ac-num">05</div>
+        <div class="ac-line"></div>
+        <div class="ac-title">Direito Bancário</div>
+        <p class="ac-desc">Atuação jurídica em questões relacionadas a contratos bancários, cobranças indevidas e demais litígios com instituições financeiras, com orientação ética e técnica em cada etapa.</p>
+      </div>
+      <div class="atuacao-card">
+        <div class="ac-num">06</div>
+        <div class="ac-line"></div>
+        <div class="ac-title">Assessoria Empresarial</div>
+        <p class="ac-desc">Suporte jurídico para empresas nas relações com bancos, seguradoras e credores — refinanciamento, reestruturação financeira e orientação legal para regularização de pendências.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="cta-left">
+      <div class="section-label">Atendimento consultivo</div>
+      <!-- [COMPLIANCE] Sem urgência excessiva, sem promessa -->
+      <h2 class="cta-title">Fale com um especialista<br><strong>e entenda suas opções.</strong></h2>
+      <p class="cta-body">Nossa equipe jurídica está disponível para uma análise inicial da sua situação. Entre em contato pelo WhatsApp e receba orientação especializada sobre as alternativas disponíveis para o seu caso.</p>
+    </div>
+    <div class="cta-right">
+      <!-- [ALTERAÇÃO] Apenas WhatsApp, número 11 96147-1770 -->
+      <a href="https://wa.me/5511961471770?text=Olá,%20preciso%20de%20assessoria%20bancária" target="_blank" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- [COMPLIANCE] Barra de aviso obrigatório — Financial Services Policy / OAB -->
+  <div class="compliance-bar">
+    <p>
+      <strong>Aviso Legal:</strong> Bruno Vanderlei Advogados Associados é um escritório de advocacia inscrito na OAB e <strong>não é uma instituição financeira</strong>, banco ou entidade de crédito. Todos os serviços descritos consistem em assessoria e representação jurídica. Os resultados dependem da análise individual de cada caso e das condições oferecidas pelas instituições financeiras envolvidas. Nenhuma informação neste site constitui promessa ou garantia de resultado. Atendemos em conformidade com o Estatuto da OAB e o Código de Ética e Disciplina da OAB.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo logo-wrap" style="cursor:default">
+          <div class="logo-text">
+            <span class="logo-name">Bruno Vanderlei</span>
+            <span class="logo-sub">Advogados Associados</span>
+          </div>
+        </div>
+        <!-- [COMPLIANCE] Disclaimer obrigatório no rodapé -->
+        <p class="footer-disclaimer">
+          Este escritório de advocacia atua exclusivamente como prestador de serviços jurídicos e assessoria bancária. <strong style="color:rgba(255,255,255,0.4)">Não somos uma instituição financeira</strong> e não realizamos operações de crédito ou intermediação financeira. Todos os serviços estão sujeitos à análise jurídica individual. Inscrito na OAB — Brasil.
+        </p>
+      </div>
+      <!-- [COMPLIANCE] Links obrigatórios para aprovação Google Ads -->
+      <div class="footer-links">
+        <button onclick="openModal('privacidade')">Política de Privacidade</button>
+        <button onclick="openModal('termos')">Termos de Uso</button>
+        <button onclick="openModal('contato')">Contato</button>
+        <button onclick="openModal('sobre')">Sobre o Escritório</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+                    &copy; 2026 Bruno Vanderlei Advogados Associados. Todos os direitos reservados.
+      </div>
+      <div class="footer-oab">
+        Advogados regularmente habilitados — OAB Brasil<br>
+        Atendimento em conformidade com o Código de Ética e Disciplina da OAB
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /#main-site -->
+
+<!-- FLOATING WHATSAPP — número 11 96147-1770 -->
+<a href="https://wa.me/5511961471770?text=Olá,%20preciso%20de%20assessoria%20bancária" target="_blank" class="float-wa" title="Falar no WhatsApp">
+  <div class="float-wa-pulse"></div>
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ===================== MODALS ===================== -->
+
+<!-- [COMPLIANCE] POLÍTICA DE PRIVACIDADE — LGPD Lei 13.709/2018 -->
+<div id="modal-privacidade" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('privacidade')">&times;</button>
+    <div class="modal-label">Documento Legal</div>
+    <h2 class="modal-title">Política de Privacidade</h2>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+                                <p><strong>Última atualização:</strong> Janeiro de 2026</p>
+      <p>A Bruno Vanderlei Advogados Associados (<strong>"Escritório"</strong>) está comprometida com a proteção dos dados pessoais de seus clientes e visitantes, em conformidade com a Lei Geral de Proteção de Dados Pessoais — LGPD (Lei nº 13.709/2018).</p>
+
+      <h3>1. Dados Coletados</h3>
+      <p>Coletamos apenas os dados estritamente necessários para a prestação de nossos serviços jurídicos, incluindo: nome completo, telefone/WhatsApp, e-mail e informações relativas à situação bancária ou financeira do cliente, fornecidas voluntariamente pelo próprio usuário.</p>
+
+      <h3>2. Finalidade do Tratamento</h3>
+      <p>Os dados coletados são utilizados exclusivamente para:</p>
+      <ul>
+        <li>Contato e prestação de assessoria jurídica bancária;</li>
+        <li>Análise e encaminhamento do caso jurídico do cliente;</li>
+        <li>Cumprimento de obrigações legais e regulatórias.</li>
+      </ul>
+
+      <h3>3. Compartilhamento de Dados</h3>
+      <p>Não compartilhamos, vendemos ou cedemos dados pessoais a terceiros, salvo quando exigido por determinação legal, judicial ou regulatória, ou com o consentimento expresso do titular.</p>
+
+      <h3>4. Armazenamento e Segurança</h3>
+      <p>Os dados são armazenados em ambiente seguro e protegido. Adotamos medidas técnicas e organizacionais adequadas para proteger as informações contra acesso não autorizado, perda ou destruição.</p>
+
+      <h3>5. Direitos do Titular</h3>
+      <p>Nos termos da LGPD, o titular dos dados tem direito a: confirmação do tratamento, acesso aos dados, correção de dados incompletos ou desatualizados, anonimização ou eliminação, portabilidade e revogação do consentimento. Para exercer esses direitos, entre em contato pelo WhatsApp: (11) 96147-1770.</p>
+
+      <h3>6. Retenção dos Dados</h3>
+      <p>Os dados pessoais serão mantidos pelo período necessário para a prestação dos serviços ou pelo prazo mínimo exigido pela legislação aplicável.</p>
+
+      <h3>7. Cookies</h3>
+      <p>Este site pode utilizar cookies técnicos essenciais para seu funcionamento. Não utilizamos cookies de rastreamento de terceiros sem o consentimento do usuário.</p>
+
+      <h3>8. Contato — Encarregado de Dados (DPO)</h3>
+      <p>Para questões relacionadas à privacidade e proteção de dados, entre em contato pelo WhatsApp: <strong>(11) 96147-1770</strong> ou pelo e-mail institucional do escritório.</p>
+    </div>
+  </div>
+</div>
+
+<!-- [COMPLIANCE] TERMOS DE USO -->
+<div id="modal-termos" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('termos')">&times;</button>
+    <div class="modal-label">Documento Legal</div>
+    <h2 class="modal-title">Termos de Uso</h2>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+                                <p><strong>Última atualização:</strong> Janeiro de 2026</p>
+      <p>Ao acessar e utilizar este website, você concorda com os presentes Termos de Uso. Caso não concorde, recomendamos que não utilize este site.</p>
+
+      <h3>1. Identificação</h3>
+      <p>Este website é mantido por <strong>Bruno Vanderlei Advogados Associados</strong>, escritório de advocacia inscrito na Ordem dos Advogados do Brasil (OAB), com atuação em Direito Bancário, Securitário e Empresarial.</p>
+
+      <h3>2. Natureza dos Serviços</h3>
+      <p>Os serviços descritos neste site consistem exclusivamente em <strong>assessoria e representação jurídica</strong>. Este escritório <strong>não é uma instituição financeira</strong>, não realiza operações de crédito, empréstimos, financiamentos ou qualquer atividade sujeita à regulação do Banco Central do Brasil na qualidade de instituição financeira.</p>
+
+      <h3>3. Informações no Site</h3>
+      <p>As informações disponíveis neste website têm caráter meramente informativo e institucional, não constituindo aconselhamento jurídico, parecer ou garantia de resultado. Cada caso apresenta particularidades e deve ser analisado individualmente por profissional habilitado.</p>
+
+      <h3>4. Sem Promessa de Resultado</h3>
+      <p>Em conformidade com o Código de Ética e Disciplina da OAB, nenhuma informação neste site representa promessa, garantia ou previsão de resultado em qualquer caso ou procedimento jurídico. Os resultados dependem exclusivamente das circunstâncias individuais de cada situação.</p>
+
+      <h3>5. Comunicação via WhatsApp</h3>
+      <p>O contato inicial via WhatsApp é destinado ao agendamento de consultas e triagem de casos. O atendimento por esse meio não substitui a formalização da relação contratual entre cliente e escritório, nem implica constituição de mandato.</p>
+
+      <h3>6. Propriedade Intelectual</h3>
+      <p>Todo o conteúdo deste site — textos, logotipos, layout e elementos visuais — é de propriedade do escritório e protegido pela legislação de direitos autorais. É vedada a reprodução sem autorização prévia e escrita.</p>
+
+      <h3>7. Alterações</h3>
+      <p>Reservamo-nos o direito de alterar estes Termos a qualquer momento, sendo a versão mais recente sempre disponibilizada nesta página.</p>
+
+      <h3>8. Foro</h3>
+      <p>Fica eleito o foro da Comarca de São Paulo/SP para dirimir quaisquer controvérsias decorrentes destes Termos, com renúncia expressa a qualquer outro, por mais privilegiado que seja.</p>
+    </div>
+  </div>
+</div>
+
+<!-- [COMPLIANCE] PÁGINA SOBRE — Google Trust Signal -->
+<div id="modal-sobre" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('sobre')">&times;</button>
+    <div class="modal-label">O Escritório</div>
+    <h2 class="modal-title">Bruno Vanderlei<br>Advogados Associados</h2>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <p>Fundado em 2007, o <strong>Bruno Vanderlei Advogados Associados</strong> é um escritório especializado em Direito Bancário, Securitário e Empresarial, com atuação em todo o território nacional.</p>
+
+      <h3>Liderança</h3>
+      <p>O escritório é liderado pelo advogado <strong>Bruno Henrique de Oliveira Vanderlei</strong>, profissional com mais de 17 anos de experiência no contencioso e consultivo bancário, regularmente inscrito na Ordem dos Advogados do Brasil.</p>
+
+      <h3>Atuação</h3>
+      <p>Prestamos assessoria jurídica a pessoas físicas e jurídicas em demandas relacionadas a:</p>
+      <ul>
+        <li>Segunda via de parcelas e documentação bancária;</li>
+        <li>Análise e assessoria em quitação antecipada de financiamentos;</li>
+        <li>Renegociação de dívidas de cartão de crédito e empréstimos;</li>
+        <li>Revisão contratual de operações bancárias;</li>
+        <li>Contencioso bancário e cobranças indevidas;</li>
+        <li>Assessoria empresarial em relações com instituições financeiras.</li>
+      </ul>
+
+      <h3>Estrutura</h3>
+      <p>O escritório conta com equipe jurídica especializada e estrutura para atendimento em todos os estados brasileiros, com relacionamento estabelecido junto a mais de 30 bancos e seguradoras.</p>
+
+      <h3>Compromisso Ético</h3>
+      <p>Nossa atuação é pautada na ética profissional, qualidade técnica e transparência com os clientes. Em conformidade com o Código de Ética e Disciplina da OAB, não prometemos resultados nem utilizamos publicidade enganosa.</p>
+
+      <h3>Contato</h3>
+      <p>WhatsApp: <strong>(11) 96147-1770</strong><br>
+      Atendimento em todo o Brasil.</p>
+    </div>
+  </div>
+</div>
+
+<!-- [COMPLIANCE] PÁGINA DE CONTATO com checkbox LGPD -->
+<div id="modal-contato" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('contato')">&times;</button>
+    <div class="modal-label">Fale Conosco</div>
+    <h2 class="modal-title">Entre em Contato</h2>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <p>Preencha o formulário abaixo ou entre em contato diretamente pelo WhatsApp. Nossa equipe jurídica realizará a análise inicial do seu caso.</p>
+      <p style="margin-top:8px;font-size:13px;color:var(--text-muted)">WhatsApp: <strong style="color:var(--gold)">(11) 96147-1770</strong> — Atendimento em todo o Brasil.</p>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cf-nome">Nome completo *</label>
+            <input type="text" id="cf-nome" placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label for="cf-whatsapp">WhatsApp *</label>
+            <input type="tel" id="cf-whatsapp" placeholder="(11) 99999-9999">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cf-email">E-mail</label>
+            <input type="email" id="cf-email" placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label for="cf-assunto">Assunto</label>
+            <select id="cf-assunto">
+              <option value="">Selecione</option>
+              <option>Segunda via de parcelas</option>
+              <option>Assessoria para quitação de financiamento</option>
+              <option>Renegociação de cartão de crédito</option>
+              <option>Renegociação de empréstimo</option>
+              <option>Outra situação bancária</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-full">
+            <label for="cf-mensagem">Descreva brevemente sua situação</label>
+            <textarea id="cf-mensagem" rows="4" placeholder="Descreva sua situação para que possamos realizar a análise adequada..."></textarea>
+          </div>
+        </div>
+        <!-- [COMPLIANCE] Checkbox LGPD obrigatório -->
+        <div class="form-lgpd">
+          <input type="checkbox" id="cf-lgpd">
+          <label for="cf-lgpd">Li e concordo com a <a onclick="closeModal('contato');openModal('privacidade')">Política de Privacidade</a> e autorizo o tratamento dos meus dados pessoais para fins de contato e assessoria jurídica, conforme a LGPD (Lei nº 13.709/2018).</label>
+        </div>
+        <button class="btn-form" onclick="submitContact()">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar via WhatsApp
+        </button>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:12px;line-height:1.5">Ao enviar, você será direcionado ao WhatsApp com sua mensagem pré-preenchida. Seus dados são tratados conforme nossa Política de Privacidade.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── WhatsApp redirect ──
+  // [ALTERAÇÃO] Número atualizado: 11 96147-1770
+  const WA_NUMBER = '5511961471770';
+  const WA_BASE = 'https://wa.me/' + WA_NUMBER;
+
+  function openWA(assunto) {
+    const msg = encodeURIComponent('Olá, preciso de assessoria bancária sobre: ' + assunto);
+    window.open(WA_BASE + '?text=' + msg, '_blank');
+  }
+
+  function goHome() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Modal system ──
+  function openModal(id) {
+    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    const el = document.getElementById('modal-' + id);
+    if (el) {
+      el.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById('modal-' + id);
+    if (el) {
+      el.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // ESC key closes modal
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+
+  // ── Contact form → WhatsApp ──
+  function submitContact() {
+    const lgpd = document.getElementById('cf-lgpd').checked;
+    if (!lgpd) {
+      alert('Por favor, aceite a Política de Privacidade para continuar.');
+      return;
+    }
+    const nome = document.getElementById('cf-nome').value.trim();
+    const whatsapp = document.getElementById('cf-whatsapp').value.trim();
+    const assunto = document.getElementById('cf-assunto').value;
+    const mensagem = document.getElementById('cf-mensagem').value.trim();
+
+    if (!nome || !whatsapp) {
+      alert('Por favor, preencha ao menos o nome e o WhatsApp.');
+      return;
+    }
+
+    const text = encodeURIComponent(
+      'Olá, vim pelo site Bruno Vanderlei Advogados.\n\n' +
+      'Nome: ' + nome + '\n' +
+      'WhatsApp: ' + whatsapp + '\n' +
+      (assunto ? 'Assunto: ' + assunto + '\n' : '') +
+      (mensagem ? '\nSituação: ' + mensagem : '')
+    );
+    window.open(WA_BASE + '?text=' + text, '_blank');
+  }
+</script>
+</body>
+</html>
